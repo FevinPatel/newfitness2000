@@ -249,17 +249,46 @@ p{margin:0}
 </section>
 
 <section class="section" id="membership">
+  <style>
+    #membership .plans{
+      grid-template-columns:repeat(4,minmax(0,1fr));gap:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;
+    }
+    #membership .plan{
+      min-height:210px;justify-content:flex-end;border:0;border-right:1px solid var(--line);border-radius:0;padding:28px 24px;
+    }
+    #membership .plan:last-child{border-right:0}
+    #membership .plan h3{margin-bottom:auto}
+    #membership .plan.best{transform:translateY(-5px);margin-block:-5px 0;border:1px solid var(--accent);border-radius:6px;z-index:1}
+    #membership .join{position:relative;overflow:hidden;border:1px solid var(--line);border-style:solid;padding:30px 32px;background:linear-gradient(100deg,var(--accent-soft),transparent 52%)}
+    #membership .join::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--accent)}
+    #membership .join h3{line-height:1.05}
+    @media(max-width:759px){
+      #membership .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #membership .plan{min-height:180px;border-bottom:1px solid var(--line)}
+      #membership .plan:nth-child(2){border-right:0}
+      #membership .plan:nth-child(3),#membership .plan:nth-child(4){border-bottom:0}
+      #membership .plan.best{transform:none;margin:0;border:1px solid var(--accent);border-right:0;border-bottom:0}
+      #membership .join{padding:24px}
+    }
+    @media(max-width:420px){
+      #membership .plans{grid-template-columns:1fr}
+      #membership .plan,#membership .plan:nth-child(2),#membership .plan:nth-child(3){min-height:160px;border-right:0;border-bottom:1px solid var(--line)}
+      #membership .plan:nth-child(4){border-bottom:0}
+      #membership .plan.best{border:1px solid var(--accent);border-right:0;border-bottom:0}
+      #membership .price{font-size:3.2rem}
+    }
+  </style>
   <div class="wrap">
     <div class="section-head">
       <span class="label">Membership</span>
       <h2>Membership prices</h2>
       <p>Choose the plan that suits you. The longer you commit, the less each month costs.</p>
     </div>
-    <div class="plans">
-      <article class="plan"><h3>1 Month</h3><div class="price">₹3,000</div><p class="per"><b>₹3,000</b> per month</p></article>
-      <article class="plan"><h3>3 Months</h3><div class="price">₹6,000</div><p class="per"><b>₹2,000</b> per month</p></article>
-      <article class="plan"><h3>6 Months</h3><div class="price">₹9,000</div><p class="per"><b>₹1,500</b> per month</p></article>
-      <article class="plan best"><span class="tag">Best value</span><h3>12 Months</h3><div class="price">₹12,000</div><p class="per"><b>₹1,000</b> per month</p></article>
+    <div class="plans" role="list" aria-label="Membership plans">
+      <article class="plan" role="listitem"><h3>1 Month</h3><div class="price">₹3,000</div></article>
+      <article class="plan" role="listitem"><h3>3 Months</h3><div class="price">₹6,000</div></article>
+      <article class="plan" role="listitem"><h3>6 Months</h3><div class="price">₹9,000</div></article>
+      <article class="plan best" role="listitem"><span class="tag">Best value</span><h3>12 Months</h3><div class="price">₹12,000</div></article>
     </div>
     <div class="join">
       <div>
